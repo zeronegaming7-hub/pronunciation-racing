@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pronunciation Racing: Indonesian Food Adventure</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Playful Kid-Friendly Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-display: 'Fredoka', 'Nunito', system-ui, -apple-system, sans-serif;
+      --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 55%, #fef08a 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Animated Clouds */
+    @keyframes floatCloud {
+      0% { transform: translateX(-120px); }
+      100% { transform: translateX(105vw); }
+    }
+    .cloud-1 { animation: floatCloud 38s linear infinite; }
+    .cloud-2 { animation: floatCloud 52s linear infinite; animation-delay: -18s; }
+    .cloud-3 { animation: floatCloud 44s linear infinite; animation-delay: -30s; }
+
+    /* Track Asphalt & Stripes */
+    .race-road {
+      background: #334155;
+      box-shadow: inset 0 8px 0 #1e293b, inset 0 -8px 0 #1e293b, 0 10px 20px rgba(15, 23, 42, 0.25);
+    }
+
+    .road-dashes {
+      background-image: repeating-linear-gradient(
+        to right,
+        #f8fafc 0px,
+        #f8fafc 28px,
+        transparent 28px,
+        transparent 56px
+      );
+    }
+
+    /* Curb Red/White Pattern */
+    .road-curb {
+      background-image: repeating-linear-gradient(
+        to right,
+        #ef4444 0px,
+        #ef4444 24px,
+        #ffffff 24px,
+        #ffffff 48px
+      );
+    }
+
+    /* Checkered Finish Line */
+    .checkered-line {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #0f172a 25%, transparent 25%),
+        linear-gradient(-45deg, #0f172a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #0f172a 75%),
+        linear-gradient(-45deg, transparent 75%, #0f172a 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    /* Car Movement & Animations */
+    #race-car-wrapper {
+      transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: left;
+    }
+
+    @keyframes carIdle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    .car-body-anim {
+      animation: carIdle 0.45s ease-in-out infinite;
+    }
+
+    @keyframes carBoost {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.08, 0.94) rotate(-4deg); }
+      65% { transform: scale(1.04) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .car-boost {
+      animation: carBoost 0.75s ease-out;
+    }
+
+    @keyframes carSputter {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-6px) rotate(3deg); }
+      40% { transform: translateX(6px) rotate(-3deg); }
+      60% { transform: translateX(-4px) rotate(2deg); }
+      80% { transform: translateX(4px) rotate(-1deg); }
+    }
+    .car-sputter {
+      animation: carSputter 0.5s ease-in-out;
+    }
+
+    @keyframes spinWheel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .wheel-spin {
+      transform-origin: center;
+      animation: spinWheel 0.5s linear infinite;
+    }
+    .wheel-fast {
+      animation-duration: 0.14s !important;
+    }
+
+    /* Exhaust Puff */
+    @keyframes puff {
+      0% { opacity: 0.9; transform: translate(0, 0) scale(0.5); }
+      100% { opacity: 0; transform: translate(-28px, -12px) scale(1.6); }
+    }
+    .exhaust-puff {
+      animation: puff 0.6s ease-out infinite;
+    }
+
+    /* Pulsing Microphone Ring */
+    @keyframes micPulse {
+      0% { transform: scale(1); opacity: 0.75; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .mic-ring {
+      animation: micPulse 1.35s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* Soundwave bars for TTS */
+    @keyframes soundWave {
+      0%, 100% { height: 6px; }
+      50% { height: 20px; }
+    }
+    .wave-bar:nth-child(1) { animation: soundWave 0.6s ease-in-out infinite 0.0s; }
+    .wave-bar:nth-child(2) { animation: soundWave 0.6s ease-in-out infinite 0.15s; }
+    .wave-bar:nth-child(3) { animation: soundWave 0.6s ease-in-out infinite 0.3s; }
+    .wave-bar:nth-child(4) { animation: soundWave 0.6s ease-in-out infinite 0.15s; }
+
+    /* Tactile 3D Arcade Buttons */
+    .btn-arcade {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .btn-arcade:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+    .btn-arcade:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25) !important;
+    }
+    .btn-arcade:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Confetti Particles */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(340px) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: confettiFall 2.4s ease-in forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 flex flex-col justify-between">
+
+  <!-- Decorative Sky Clouds -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="cloud-1 absolute top-6 left-0 opacity-85">
+      <svg width="120" height="48" viewBox="0 0 120 48" fill="none">
+        <path d="M25 40H95C106 40 115 31 115 20C115 9.5 107 1 96.5 0.2C92 -0.2 87.5 1.2 84 4C79 -1.5 70.5 -2 64.5 2.5C59 -3 49.5 -2.5 44.5 3.5C38.5 0.5 31 2.5 27.5 8.5C15.5 9 6 19 6 31C6 36 14.5 40 25 40Z" fill="white"/>
+      </svg>
+    </div>
+    <div class="cloud-2 absolute top-20 left-0 opacity-70">
+      <svg width="95" height="38" viewBox="0 0 120 48" fill="none">
+        <path d="M25 40H95C106 40 115 31 115 20C115 9.5 107 1 96.5 0.2C92 -0.2 87.5 1.2 84 4C79 -1.5 70.5 -2 64.5 2.5C59 -3 49.5 -2.5 44.5 3.5C38.5 0.5 31 2.5 27.5 8.5C15.5 9 6 19 6 31C6 36 14.5 40 25 40Z" fill="white"/>
+      </svg>
+    </div>
+    <div class="cloud-3 absolute top-12 left-0 opacity-80">
+      <svg width="110" height="42" viewBox="0 0 120 48" fill="none">
+        <path d="M25 40H95C106 40 115 31 115 20C115 9.5 107 1 96.5 0.2C92 -0.2 87.5 1.2 84 4C79 -1.5 70.5 -2 64.5 2.5C59 -3 49.5 -2.5 44.5 3.5C38.5 0.5 31 2.5 27.5 8.5C15.5 9 6 19 6 31C6 36 14.5 40 25 40Z" fill="white"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 w-full max-w-5xl mx-auto px-3 sm:px-6 py-3 sm:py-5 flex-1 flex flex-col gap-3 sm:gap-4">
+
+    <!-- Top Header & HUD -->
+    <header class="bg-white/95 backdrop-blur-md rounded-3xl shadow-lg border-b-4 border-amber-300 px-4 py-3 sm:px-6 sm:py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Game Title & Indonesian Food Badge -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500 via-orange-500 to-amber-400 flex items-center justify-center text-2xl shadow-md border-2 border-white shrink-0">
+              🏎️
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-lg sm:text-2xl font-bold text-slate-900 leading-tight tracking-tight">
+                  Pronunciation Racing
+                </h1>
+                <span class="px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider rounded-full bg-red-100 text-red-700 border border-red-200">
+                  🇮🇩 Indonesian Food
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-slate-500">
+                Grade 7 English Speaking Adventure
+              </p>
+            </div>
+          </div>
+
+          <!-- Mobile Restart Button -->
+          <button
+            id="btn-restart-mobile"
+            onclick="restartCurrentGame()"
+            title="Restart Game"
+            class="lg:hidden btn-arcade px-3 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs shadow-[0_3px_0_#cbd5e1] flex items-center gap-1.5"
+          >
+            <span>🔄</span>
+            <span>Restart</span>
+          </button>
+        </div>
+
+        <!-- HUD Stats Bar -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-3">
+          <!-- Level Selector -->
+          <div class="flex items-center bg-amber-50 border-2 border-amber-200 rounded-2xl p-1 gap-1">
+            <button onclick="selectLevel(1)" id="lvl-tab-1" class="lvl-tab px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-amber-500 text-white shadow-sm">
+              Lv.1 Adjectives
+            </button>
+            <button onclick="selectLevel(2)" id="lvl-tab-2" class="lvl-tab px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-amber-900 hover:bg-amber-100">
+              Lv.2 Ingredients
+            </button>
+            <button onclick="selectLevel(3)" id="lvl-tab-3" class="lvl-tab px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-amber-900 hover:bg-amber-100">
+              Lv.3 Sentences
+            </button>
+          </div>
+
+          <!-- Score Counter -->
+          <div class="flex items-center gap-2 bg-emerald-50 border-2 border-emerald-200 px-3.5 py-1.5 rounded-2xl">
+            <span class="text-lg">🏆</span>
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 leading-none">Score</div>
+              <div id="hud-score" class="text-base sm:text-lg font-black text-emerald-900 leading-tight">0</div>
+            </div>
+          </div>
+
+          <!-- Progress Counter -->
+          <div class="flex items-center gap-2 bg-sky-50 border-2 border-sky-200 px-3.5 py-1.5 rounded-2xl">
+            <span class="text-lg">🏁</span>
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 leading-none">Progress</div>
+              <div id="hud-progress" class="text-base sm:text-lg font-black text-sky-900 leading-tight">1 / 8</div>
+            </div>
+          </div>
+
+          <!-- Desktop Restart Button -->
+          <button
+            onclick="restartCurrentGame()"
+            title="Restart Current Level"
+            class="hidden lg:flex btn-arcade px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm shadow-[0_3px_0_#cbd5e1] items-center gap-1.5"
+          >
+            <span>🔄</span>
+            <span>Restart</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Environment / Microphone Diagnostic & Fallback Banner -->
+      <div id="browser-banner" class="hidden mt-3 rounded-2xl bg-amber-50 border-2 border-amber-300 px-4 py-3 flex flex-col gap-2.5 text-xs sm:text-sm shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-start gap-2.5 text-amber-950">
+            <span id="browser-banner-icon" class="text-xl shrink-0">⚠️</span>
+            <div>
+              <p id="browser-banner-title" class="font-extrabold text-amber-950">
+                Microphone Setup Notice
+              </p>
+              <p id="browser-banner-text" class="font-semibold text-amber-900 mt-0.5 leading-relaxed">
+                Speech Recognition works best in Google Chrome, Microsoft Edge, or Safari over http://localhost or https://.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              id="btn-run-diag"
+              onclick="runMicrophoneDiagnostics()"
+              class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs shadow-sm transition flex items-center gap-1"
+            >
+              <span>🩺</span>
+              <span>Test Mic Access</span>
+            </button>
+            <button
+              id="btn-toggle-sim"
+              onclick="toggleSimulationMode()"
+              class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs shadow-sm transition flex items-center gap-1"
+            >
+              <span>✨</span>
+              <span>Practice Without Mic</span>
+            </button>
+          </div>
+        </div>
+        <!-- Live Mic Diagnostic Result Strip -->
+        <div id="diag-status-bar" class="hidden rounded-xl bg-white/90 border border-amber-200 px-3 py-2 text-xs font-bold text-slate-700 flex flex-wrap items-center justify-between gap-2">
+          <span id="diag-status-text">Checking microphone...</span>
+          <span id="diag-device-name" class="text-sky-700 font-extrabold"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2D Cartoon Indonesian Food Racing Track -->
+    <section aria-label="Race Track" class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-gradient-to-b from-emerald-300 via-emerald-400 to-green-500">
+      <!-- Indonesian Culinary Market Scenery Backdrop -->
+      <div class="relative h-28 sm:h-36 px-4 pt-3 flex items-end justify-between overflow-hidden">
+        <!-- Sunny Tropical Palm & Warung Stalls -->
+        <div class="flex items-end gap-2 sm:gap-5 z-10">
+          <!-- Warung Nasi Goreng Stall -->
+          <div class="flex flex-col items-center">
+            <div class="bg-red-600 text-white text-[10px] sm:text-xs font-black px-2 py-0.5 rounded-t-lg border-x-2 border-t-2 border-amber-300 shadow">
+              WARUNG NASI GORENG
+            </div>
+            <div class="w-24 sm:w-32 h-12 sm:h-14 bg-amber-100 border-2 border-amber-400 rounded-b-lg flex items-center justify-around px-1 shadow-md">
+              <span class="text-xl sm:text-2xl" title="Nasi Goreng">🍛</span>
+              <span class="text-xl sm:text-2xl" title="Satay">🍢</span>
+              <span class="text-xl sm:text-2xl" title="Kerupuk">🍘</span>
+            </div>
+          </div>
+
+          <!-- Palm Tree SVG -->
+          <svg class="w-12 h-20 sm:w-16 sm:h-24 shrink-0 -mb-1" viewBox="0 0 64 96" fill="none">
+            <path d="M30 92C29 70 31 50 34 32" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+            <path d="M34 32C20 22 10 26 4 36C14 33 22 33 34 32Z" fill="#15803d"/>
+            <path d="M34 32C48 22 58 26 62 36C52 33 44 33 34 32Z" fill="#16a34a"/>
+            <path d="M34 32C22 14 10 14 4 20C15 20 24 23 34 32Z" fill="#22c55e"/>
+            <path d="M34 32C46 14 56 14 60 20C50 20 42 23 34 32Z" fill="#15803d"/>
+            <circle cx="31" cy="36" r="3" fill="#78350f"/>
+            <circle cx="36" cy="36" r="3" fill="#78350f"/>
+          </svg>
+        </div>
+
+        <!-- Level Title Banner in Sky/Scenery -->
+        <div class="hidden md:flex flex-col items-center justify-center self-center bg-white/90 backdrop-blur-sm px-4 py-1.5 rounded-2xl border-2 border-amber-300 shadow-sm">
+          <span id="scenery-level-badge" class="text-xs font-black uppercase tracking-wider text-orange-600">Level 1 • Describing Food</span>
+          <span class="text-xs font-bold text-slate-600">Speak clearly to boost your car to the finish line!</span>
+        </div>
+
+        <!-- Right Scenery: Bakso Cart & Finish Arch -->
+        <div class="flex items-end gap-2 sm:gap-4 z-10">
+          <!-- Bakso & Es Teh Stall -->
+          <div class="hidden sm:flex flex-col items-center">
+            <div class="bg-emerald-700 text-white text-[10px] sm:text-xs font-black px-2 py-0.5 rounded-t-lg border-x-2 border-t-2 border-amber-300 shadow">
+              BAKSO &amp; SOTO
+            </div>
+            <div class="w-28 h-14 bg-amber-50 border-2 border-emerald-500 rounded-b-lg flex items-center justify-around px-1 shadow-md">
+              <span class="text-2xl" title="Bakso Soup">🍜</span>
+              <span class="text-2xl" title="Chili Sambal">🌶️</span>
+              <span class="text-2xl" title="Sweet Iced Tea">🧋</span>
+            </div>
+          </div>
+
+          <!-- Finish Line Arch Banner -->
+          <div class="flex flex-col items-center mr-1 sm:mr-3">
+            <div class="bg-slate-900 text-amber-300 font-display font-bold text-[10px] sm:text-xs px-2.5 py-1 rounded-t-xl border-2 border-amber-400 tracking-wider shadow">
+              FINISH 🏁
+            </div>
+            <div class="w-3 h-12 sm:h-14 checkered-line border-x border-slate-900"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Red/White Race Curb -->
+      <div class="h-2.5 w-full road-curb border-y border-slate-700"></div>
+
+      <!-- Main Asphalt Road -->
+      <div class="relative h-24 sm:h-28 w-full race-road flex items-center px-4 sm:px-8">
+        <!-- Dashed Center Line -->
+        <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1.5 road-dashes opacity-75"></div>
+
+        <!-- Track Waypoint Markers (Dynamically populated) -->
+        <div id="track-waypoints" class="relative w-full h-full flex items-center justify-between pointer-events-none">
+          <!-- Waypoints injected by JS -->
+        </div>
+
+        <!-- Checkered Finish Strip on Track -->
+        <div class="absolute right-4 sm:right-8 top-0 bottom-0 w-5 sm:w-6 checkered-line opacity-95 border-x-2 border-white shadow-md"></div>
+
+        <!-- Animated Cartoon Race Car -->
+        <div
+          id="race-car-wrapper"
+          style="left: 2%;"
+          class="absolute bottom-3 sm:bottom-4 z-20 -translate-x-1/4"
+        >
+          <!-- Exhaust Puff Particles -->
+          <div id="exhaust-container" class="absolute -left-3 bottom-3 pointer-events-none">
+            <div class="exhaust-puff w-3.5 h-3.5 rounded-full bg-white/80"></div>
+          </div>
+
+          <!-- Turbo Flame (Visible on correct match) -->
+          <div id="turbo-flame" class="hidden absolute -left-8 bottom-2.5 text-2xl sm:text-3xl animate-pulse">
+            🔥
+          </div>
+
+          <!-- Custom Cartoon Indonesian Food Racer SVG -->
+          <div id="race-car-body" class="car-body-anim relative">
+            <svg class="w-24 h-14 sm:w-32 sm:h-16 drop-shadow-lg" viewBox="0 0 160 84" fill="none">
+              <!-- Rear Spoiler -->
+              <path d="M14 34L8 16H24L26 34H14Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="4" y="13" width="24" height="5" rx="2.5" fill="#facc15" stroke="#7f1d1d" stroke-width="2"/>
+
+              <!-- Car Main Chassis (Merah Putih / Garuda Racing Theme) -->
+              <path
+                d="M16 54C16 42 24 34 38 34H54L70 18H106C118 18 128 26 134 36L148 40C153 41.5 156 46 156 51V58C156 61.3 153.3 64 150 64H16C12.7 64 10 61.3 10 58V56C10 54.9 12.7 54 16 54Z"
+                fill="#ef4444"
+                stroke="#7f1d1d"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+
+              <!-- White Racing Stripe (Merah Putih) -->
+              <path d="M14 48H154V55H14V48Z" fill="#ffffff"/>
+
+              <!-- Cockpit Window & Happy Driver -->
+              <path d="M72 22H103C111 22 118 27 122 34H62L72 22Z" fill="#bae6fd" stroke="#0369a1" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Driver Helmet -->
+              <circle cx="92" cy="29" r="7.5" fill="#facc15" stroke="#854d0e" stroke-width="2"/>
+              <path d="M94 27H100V31H94V27Z" fill="#1e293b"/>
+
+              <!-- Racing Number Decal #7 (Grade 7!) -->
+              <circle cx="52" cy="46" r="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+              <text x="52" y="50" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="800" font-size="12" fill="#854d0e">7</text>
+
+              <!-- Headlight -->
+              <ellipse cx="151" cy="45" rx="3.5" ry="5" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+
+              <!-- Rear Wheel -->
+              <g class="wheel-spin" style="transform-box: fill-box;">
+                <circle cx="40" cy="64" r="14" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="40" cy="64" r="7" fill="#e2e8f0"/>
+                <circle cx="40" cy="64" r="2.5" fill="#ef4444"/>
+                <line x1="40" y1="57" x2="40" y2="71" stroke="#64748b" stroke-width="2"/>
+                <line x1="33" y1="64" x2="47" y2="64" stroke="#64748b" stroke-width="2"/>
+              </g>
+
+              <!-- Front Wheel -->
+              <g class="wheel-spin" style="transform-box: fill-box;">
+                <circle cx="122" cy="64" r="14" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="122" cy="64" r="7" fill="#e2e8f0"/>
+                <circle cx="122" cy="64" r="2.5" fill="#ef4444"/>
+                <line x1="122" y1="57" x2="122" y2="71" stroke="#64748b" stroke-width="2"/>
+                <line x1="115" y1="64" x2="129" y2="64" stroke="#64748b" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Red/White Race Curb -->
+      <div class="h-2.5 w-full road-curb border-t border-slate-700"></div>
+    </section>
+
+    <!-- Main Interactive Pronunciation Challenge Card -->
+    <main class="bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-b-4 border-slate-200 p-4 sm:p-6 md:p-7 flex-1 flex flex-col justify-between relative overflow-hidden">
+
+      <!-- Top Bar Inside Card: Category Tag, Attempts Hearts/Fuel, and Repeat Button -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-slate-100">
+        <div class="flex items-center gap-2">
+          <span id="card-level-pill" class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 font-extrabold text-xs sm:text-sm">
+            Level 1: Describing Food
+          </span>
+          <span class="hidden sm:inline-block text-xs font-bold text-slate-400">
+            • Basic word &amp; sentence matching
+          </span>
+        </div>
+
+        <!-- Attempts Remaining Indicator (Max 3 Attempts) -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-3 py-1 rounded-full" title="Attempts remaining for this question">
+            <span class="text-xs font-extrabold text-rose-700 uppercase tracking-wide">Attempts:</span>
+            <div id="attempts-dots" class="flex items-center gap-1 text-base">
+              <span>❤️</span><span>❤️</span><span>❤️</span>
+            </div>
+          </div>
+
+          <!-- Repeat Current Question Button -->
+          <button
+            onclick="repeatCurrentQuestion()"
+            title="Reset attempts and practice this word again"
+            class="btn-arcade px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-extrabold text-xs sm:text-sm flex items-center gap-1"
+          >
+            <span>🔁</span>
+            <span>Repeat</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Target Vocabulary / Sentence Display -->
+      <div class="my-4 sm:my-6 flex flex-col items-center text-center">
+        <!-- Indonesian Food Context Clue Badge -->
+        <div id="food-clue-badge" class="mb-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-900 font-bold text-sm sm:text-base shadow-sm">
+          <span id="food-emoji" class="text-2xl">🍯</span>
+          <span id="food-hint">Like Kecap Manis (sweet soy sauce)</span>
+        </div>
+
+        <!-- Main Target Word or Sentence -->
+        <div class="relative w-full max-w-2xl bg-gradient-to-b from-slate-50 to-slate-100 border-2 border-slate-200 rounded-3xl px-5 py-6 sm:px-8 sm:py-8 shadow-inner">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-1">
+            Say this aloud in English:
+          </p>
+          <h2
+            id="target-text"
+            class="font-display font-bold text-3xl sm:text-5xl md:text-6xl text-slate-900 tracking-tight break-words leading-tight"
+          >
+            Sweet
+          </h2>
+
+          <!-- Phonetic / Syllable Helper -->
+          <p id="target-phonetic" class="mt-2 text-sm sm:text-base font-bold text-sky-600">
+            /swiːt/ • 1 syllable
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Feedback & Speech Recognition Transcript Area -->
+      <div id="feedback-box" class="min-h-[82px] mb-4 rounded-2xl bg-slate-50 border-2 border-slate-200 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 transition-all">
+        <div class="flex items-center gap-3 text-center sm:text-left">
+          <span id="feedback-icon" class="text-2xl sm:text-3xl shrink-0">🎙️</span>
+          <div>
+            <p id="feedback-title" class="font-extrabold text-sm sm:text-base text-slate-800">
+              Ready to race! Click "Listen" to hear it, then click "Speak Now" to pronounce.
+            </p>
+            <p id="feedback-sub" class="text-xs sm:text-sm font-semibold text-slate-500">
+              Speak clearly into your microphone. You have 3 tries per word!
+            </p>
+            <!-- Live Interim Speech Preview Pill -->
+            <p id="interim-transcript" class="hidden mt-1 text-xs sm:text-sm font-extrabold text-sky-700 bg-sky-100/80 inline-block px-2.5 py-0.5 rounded-lg">
+              Hearing: "..."
+            </p>
+          </div>
+        </div>
+
+        <!-- Next Question Button (Shown after 3 failed attempts or when skipping after reveal) -->
+        <button
+          id="btn-next-question"
+          onclick="advanceToNextQuestion()"
+          class="hidden shrink-0 btn-arcade px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-[0_4px_0_#b45309] flex items-center gap-1.5"
+        >
+          <span>Next Word</span>
+          <span>➡️</span>
+        </button>
+      </div>
+
+      <!-- Action Controls: Listen (TTS) & Speak (Microphone) -->
+      <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 pt-1">
+        <!-- Listen Button (Text-to-Speech) -->
+        <button
+          id="btn-listen"
+          onclick="speakTargetWord()"
+          class="w-full sm:w-auto min-w-[170px] btn-arcade px-6 py-4 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-lg sm:text-xl shadow-[0_5px_0_#0369a1] flex items-center justify-center gap-3"
+        >
+          <span id="listen-icon" class="text-2xl">🔊</span>
+          <span id="listen-label">Listen</span>
+          <!-- Animated sound bars when speaking -->
+          <span id="tts-waves" class="hidden items-end gap-0.5 h-5">
+            <span class="wave-bar w-1 bg-white rounded-full"></span>
+            <span class="wave-bar w-1 bg-white rounded-full"></span>
+            <span class="wave-bar w-1 bg-white rounded-full"></span>
+            <span class="wave-bar w-1 bg-white rounded-full"></span>
+          </span>
+        </button>
+
+        <!-- Speak Button (Speech Recognition) -->
+        <div class="relative w-full sm:w-auto flex justify-center">
+          <div id="mic-pulse-ring" class="hidden absolute inset-0 rounded-2xl bg-emerald-400 mic-ring pointer-events-none"></div>
+          <button
+            id="btn-speak"
+            onclick="startSpeechRecognition()"
+            class="relative w-full sm:w-auto min-w-[195px] btn-arcade px-6 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-lg sm:text-xl shadow-[0_5px_0_#047857] flex items-center justify-center gap-3"
+          >
+            <span id="speak-icon" class="text-2xl">🎤</span>
+            <span id="speak-label">Speak Now</span>
+          </button>
+        </div>
+
+        <!-- Always-Available Alternative 1: Self-Check Speaking Boost (No Browser Mic Needed) -->
+        <button
+          id="btn-demo-pass"
+          onclick="simulateCorrectPronunciation()"
+          title="Say the word aloud out loud, then click here to boost your car!"
+          class="w-full sm:w-auto btn-arcade px-5 py-4 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-base sm:text-lg shadow-[0_5px_0_#581c87] flex items-center justify-center gap-2"
+        >
+          <span>🗣️</span>
+          <span>I Said It! (No-Mic Boost)</span>
+        </button>
+
+        <!-- Alternative 2: Toggle Type / Keyboard Dictation Box -->
+        <button
+          id="btn-toggle-type"
+          onclick="toggleTypeAnswerBox()"
+          title="Type or use your phone/PC keyboard dictation mic"
+          class="w-full sm:w-auto btn-arcade px-4 py-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 font-display font-bold text-base shadow-[0_4px_0_#fcd34d] flex items-center justify-center gap-2"
+        >
+          <span>⌨️</span>
+          <span>Type / Dictate</span>
+        </button>
+      </div>
+
+      <!-- Optional Type or OS Keyboard Dictation Box -->
+      <form
+        id="type-answer-form"
+        onsubmit="submitTypedAnswer(event)"
+        class="hidden mt-4 pt-3 border-t-2 border-slate-100 flex flex-col sm:flex-row items-center justify-center gap-2.5 max-w-xl mx-auto w-full"
+      >
+        <input
+          id="typed-answer-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Type the word/sentence or tap your keyboard mic 🎙️..."
+          class="w-full flex-1 px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-sky-500 focus:outline-none font-bold text-slate-800 text-base"
+        />
+        <button
+          type="submit"
+          class="w-full sm:w-auto btn-arcade px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow-[0_4px_0_#0369a1]"
+        >
+          Check Answer ➡️
+        </button>
+      </form>
+    </main>
+
+    <!-- Footer Note with Quick Mic Troubleshooter Trigger -->
+    <footer class="text-center text-xs font-bold text-slate-700/85 pb-1 flex flex-wrap items-center justify-center gap-2">
+      <span>Grade 7 English • Indonesian Culinary Vocabulary &amp; Speaking Practice</span>
+      <span>•</span>
+      <button onclick="openMicHelpBanner()" class="underline text-sky-900 hover:text-sky-700 font-extrabold">
+        Mic Troubleshooter &amp; Practice Mode
+      </button>
+    </footer>
+  </div>
+
+  <!-- Level Complete / Final Victory Modal -->
+  <div id="victory-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="confetti-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+    <div class="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-4 border-amber-300 transform transition-all">
+      <div class="w-20 h-20 mx-auto mb-3 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center text-4xl shadow-lg border-4 border-white">
+        🏆
+      </div>
+
+      <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase tracking-wider mb-2">
+        Finish Line Reached!
+      </span>
+
+      <h2 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-2">
+        Level 1 Complete!
+      </h2>
+
+      <p id="modal-message" class="text-sm sm:text-base font-bold text-slate-600 mb-5">
+        Awesome driving! You mastered describing Indonesian food!
+      </p>
+
+      <!-- Summary Stats Grid -->
+      <div class="grid grid-cols-3 gap-2.5 bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 mb-6">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase text-slate-400">Level Score</div>
+          <div id="modal-level-score" class="text-xl font-black text-emerald-600">800</div>
+        </div>
+        <div class="border-x border-slate-200">
+          <div class="text-[11px] font-extrabold uppercase text-slate-400">Matched</div>
+          <div id="modal-matched-count" class="text-xl font-black text-sky-600">8 / 8</div>
+        </div>
+        <div>
+          <div class="text-[11px] font-extrabold uppercase text-slate-400">Total Score</div>
+          <div id="modal-total-score" class="text-xl font-black text-amber-600">800</div>
+        </div>
+      </div>
+
+      <!-- Modal Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button
+          onclick="replayCurrentLevel()"
+          class="btn-arcade px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm shadow-[0_4px_0_#cbd5e1]"
+        >
+          🔄 Play Level Again
+        </button>
+        <button
+          id="btn-modal-next"
+          onclick="goToNextLevel()"
+          class="btn-arcade px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-[0_4px_0_#047857]"
+        >
+          Next Level ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Logic & Web Speech API Integration -->
+  <script>
+    /**
+     * ============================================================================
+     * 1. CURRICULUM & GAME DATA (Grade 7 Indonesian Food Theme)
+     * ============================================================================
+     */
+    const GAME_LEVELS = {
+      1: {
+        id: 1,
+        name: "Describing Food",
+        shortName: "Lv.1 Adjectives",
+        badge: "Level 1 • Describing Food",
+        description: "Describe the taste, temperature, and texture of Indonesian dishes!",
+        items: [
+          { text: "Sweet", emoji: "🍯", hint: "Like Kecap Manis (sweet soy sauce)", phonetic: "/swiːt/ • 1 syllable" },
+          { text: "Spicy", emoji: "🌶️", hint: "Like Sambal Terasi (hot chili paste)", phonetic: "/ˈspaɪ.si/ • spi-cy" },
+          { text: "Salty", emoji: "🧂", hint: "Like Ikan Asin (salted fish)", phonetic: "/ˈsɔːl.ti/ • sal-ty" },
+          { text: "Savory", emoji: "🍢", hint: "Like Sate Ayam with peanut sauce", phonetic: "/ˈseɪ.vər.i/ • sa-vo-ry" },
+          { text: "Hot", emoji: "🍜", hint: "Like freshly served Bakso soup", phonetic: "/hɒt/ • 1 syllable" },
+          { text: "Crispy", emoji: "🍘", hint: "Like crunchy Kerupuk crackers", phonetic: "/ˈkrɪs.pi/ • cris-py" },
+          { text: "Soft", emoji: "🍮", hint: "Like Klepon or steamed Kue", phonetic: "/sɒft/ • 1 syllable" },
+          { text: "Delicious", emoji: "🍛", hint: "Like homemade Nasi Goreng!", phonetic: "/dɪˈlɪʃ.əs/ • de-li-cious" }
+        ]
+      },
+      2: {
+        id: 2,
+        name: "Food Ingredients",
+        shortName: "Lv.2 Ingredients",
+        badge: "Level 2 • Food Ingredients",
+        description: "Pronounce common ingredients found in Indonesian cooking!",
+        items: [
+          { text: "Rice", emoji: "🍚", hint: "Nasi — Indonesia's main staple food", phonetic: "/raɪs/ • 1 syllable" },
+          { text: "Noodles", emoji: "🍝", hint: "Mie — used in Mie Goreng & Mie Ayam", phonetic: "/ˈnuː.dəlz/ • noo-dles" },
+          { text: "Meat", emoji: "🥩", hint: "Daging — used in Beef Rendang", phonetic: "/miːt/ • 1 syllable" },
+          { text: "Vegetables", emoji: "🥬", hint: "Sayuran — fresh greens in Gado-Gado", phonetic: "/ˈvedʒ.tə.bəlz/ • vege-ta-bles" },
+          { text: "Eggs", emoji: "🍳", hint: "Telur — fried or boiled in Nasi Goreng", phonetic: "/eɡz/ • 1 syllable" },
+          { text: "Fish", emoji: "🐟", hint: "Ikan — grilled Ikan Bakar", phonetic: "/fɪʃ/ • 1 syllable" },
+          { text: "Crackers", emoji: "🍘", hint: "Kerupuk — crunchy side snack", phonetic: "/ˈkræk.ərz/ • crack-ers" }
+        ]
+      },
+      3: {
+        id: 3,
+        name: "Describing Food Expressions",
+        shortName: "Lv.3 Sentences",
+        badge: "Level 3 • Describing Food Expressions",
+        description: "Speak complete sentences to describe Indonesian meals!",
+        items: [
+          { text: "It is delicious.", emoji: "😋", hint: "Complimenting tasty food", phonetic: "It is de-li-cious." },
+          { text: "This is fried rice.", emoji: "🍛", hint: "Introducing Nasi Goreng", phonetic: "This is fried rice." },
+          { text: "It tastes sweet.", emoji: "🍯", hint: "Describing Gudeg or Kecap Manis", phonetic: "It tastes sweet." },
+          { text: "It has vegetables and eggs.", emoji: "🥗", hint: "Describing Gado-Gado or Nasi Goreng", phonetic: "It has vege-ta-bles and eggs." },
+          { text: "I like it because it is crispy.", emoji: "🍘", hint: "Giving a reason why you like Kerupuk", phonetic: "I like it be-cause it is cris-py." }
+        ]
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 2. APPLICATION STATE
+     * ============================================================================
+     */
+    const MAX_ATTEMPTS = 3;
+
+    let state = {
+      currentLevel: 1,
+      questions: [],
+      currentIndex: 0,
+      attemptsLeft: MAX_ATTEMPTS,
+      totalScore: 0,
+      levelScore: 0,
+      matchedInLevel: 0,
+      isListening: false,
+      isStartingMic: false,
+      questionResolved: false,
+      simulationMode: false,
+      speechSupported: false,
+      ttsSupported: false,
+      micPermissionVerified: false,
+      isRestrictedEnv: false
+    };
+
+    let recognition = null;
+    let audioCtx = null;
+    let recognitionSafetyTimer = null;
+
+    /**
+     * ============================================================================
+     * 3. SOUND EFFECTS ENGINE (Web Audio API - Safe release so mic is never locked)
+     * ============================================================================
+     */
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function releaseAudioOutputForMic() {
+      // Cancel any active Text-to-Speech so Bluetooth headsets switch from A2DP playback to HFP mic mode
+      if (state.ttsSupported && window.speechSynthesis) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      // Suspend Web Audio output context so audio hardware isn't held busy
+      if (audioCtx && audioCtx.state === "running") {
+        audioCtx.suspend().catch(() => {});
+      }
+    }
+
+    function playSoundEffect(type) {
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "success") {
+          // Upbeat major triad turbo chime
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);       // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+          osc.frequency.setValueAtTime(1046.50, now + 0.27); // C6
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.start(now);
+          osc.stop(now + 0.55);
+        } else if (type === "error") {
+          // Gentle low engine sputter buzz
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(135, now + 0.28);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === "victory") {
+          // Fanfare melody
+          const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+          const times = [0, 0.12, 0.24, 0.36, 0.52, 0.66];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = "triangle";
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + times[idx]);
+            g.gain.setValueAtTime(0.18, now + times[idx]);
+            g.gain.exponentialRampToValueAtTime(0.001, now + times[idx] + 0.28);
+            o.start(now + times[idx]);
+            o.stop(now + times[idx] + 0.28);
+          });
+        }
+      } catch (err) {
+        // Ignore audio context errors on restricted devices
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 4. ENVIRONMENT CHECK, MIC DIAGNOSTICS & WEB SPEECH API SETUP
+     * ============================================================================
+     */
+    function detectEnvironmentRestrictions() {
+      const isFileProtocol = window.location.protocol === "file:";
+      let isSandboxedIframe = false;
+      try {
+        isSandboxedIframe = window.self !== window.top;
+      } catch (e) {
+        isSandboxedIframe = true;
+      }
+
+      if (isFileProtocol) {
+        state.isRestrictedEnv = true;
+        showBrowserBanner(
+          "Opened via file:// — Browsers block the microphone on local file paths!",
+          "To use your real microphone: open this file with VS Code 'Live Server' or run 'python -m http.server' and visit http://localhost:8000 — OR click 'Practice Without Mic' right now to play!",
+          true
+        );
+      } else if (isSandboxedIframe) {
+        state.isRestrictedEnv = true;
+        showBrowserBanner(
+          "Running inside an embedded preview frame — Sandbox rules may block mic access!",
+          "If 'Speak Now' says permission blocked, open this page in a full standalone Chrome/Edge tab, or click 'Practice Without Mic' below to play immediately!",
+          true
+        );
+      }
+    }
+
+    function openMicHelpBanner() {
+      const banner = document.getElementById("browser-banner");
+      banner.classList.remove("hidden");
+      runMicrophoneDiagnostics();
+    }
+
+    async function runMicrophoneDiagnostics() {
+      const statusBar = document.getElementById("diag-status-bar");
+      const statusText = document.getElementById("diag-status-text");
+      const deviceNameEl = document.getElementById("diag-device-name");
+
+      statusBar.classList.remove("hidden");
+      statusText.textContent = "🩺 Checking browser environment and microphone hardware...";
+      statusText.className = "text-sky-800 font-bold";
+      deviceNameEl.textContent = "";
+
+      if (window.location.protocol === "file:") {
+        statusText.textContent = "❌ Blocked by file:// URL. Serve via http://localhost or https://, or use 'Practice Without Mic'.";
+        statusText.className = "text-rose-700 font-extrabold";
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusText.textContent = "❌ navigator.mediaDevices is unavailable (requires HTTPS or localhost).";
+        statusText.className = "text-rose-700 font-extrabold";
+        return;
+      }
+
+      try {
+        releaseAudioOutputForMic();
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const tracks = stream.getAudioTracks();
+        const label = tracks[0]?.label || "Default Microphone";
+        // Immediately stop all tracks so the microphone is NOT held busy!
+        tracks.forEach(track => track.stop());
+
+        state.micPermissionVerified = true;
+        statusText.textContent = "✅ Microphone hardware & browser permission are READY!";
+        statusText.className = "text-emerald-700 font-extrabold";
+        deviceNameEl.textContent = `🎙️ ${label}`;
+      } catch (err) {
+        state.micPermissionVerified = false;
+        if (err.name === "NotAllowedError" || err.name === "PermissionDeniedError") {
+          statusText.textContent = "❌ Permission Denied: Blocked by browser site settings or iframe sandbox policy.";
+        } else if (err.name === "NotFoundError" || err.name === "DevicesNotFoundError") {
+          statusText.textContent = "❌ No Microphone Found: Please connect a headset or microphone.";
+        } else if (err.name === "NotReadableError" || err.name === "TrackStartError") {
+          statusText.textContent = "❌ Mic Busy: Another app (Zoom, Meet, Discord, or another tab) is locking the mic.";
+        } else {
+          statusText.textContent = `❌ Mic Error (${err.name}): ${err.message}`;
+        }
+        statusText.className = "text-rose-700 font-extrabold";
+      }
+    }
+
+    function setupSpeechAPIs() {
+      detectEnvironmentRestrictions();
+
+      // Check Text-to-Speech support
+      state.ttsSupported = "speechSynthesis" in window;
+      if (!state.ttsSupported) {
+        const listenBtn = document.getElementById("btn-listen");
+        listenBtn.disabled = true;
+        document.getElementById("listen-label").textContent = "No Audio";
+      } else {
+        window.speechSynthesis.getVoices();
+      }
+
+      // Check Speech Recognition support
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        state.speechSupported = false;
+        showBrowserBanner(
+          "Speech Recognition is not supported in this browser",
+          "Please open in Google Chrome, Microsoft Edge, or Safari — or click 'Practice Without Mic' to play right now!",
+          true
+        );
+        return;
+      }
+
+      state.speechSupported = true;
+    }
+
+    /**
+     * Creates a clean, fresh SpeechRecognition instance per attempt so stale state never locks the mic
+     */
+    function createFreshRecognitionInstance() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return null;
+
+      // Clean up any previous recognition instance thoroughly
+      if (recognition) {
+        try {
+          recognition.onstart = null;
+          recognition.onresult = null;
+          recognition.onerror = null;
+          recognition.onend = null;
+          recognition.abort();
+        } catch (e) {}
+        recognition = null;
+      }
+
+      const rec = new SpeechRecognition();
+      rec.lang = "en-US";
+      rec.interimResults = true; // Shows live feedback so student knows mic is actively picking up voice
+      rec.maxAlternatives = 4;
+      rec.continuous = false;
+
+      let finalCaptured = false;
+
+      rec.onstart = () => {
+        state.isStartingMic = false;
+        state.isListening = true;
+        updateMicButtonUI(true);
+        hideInterimTranscript();
+        setFeedback(
+          "neutral",
+          "🎙️",
+          "Listening... Speak clearly now!",
+          `Say: "${getCurrentItem().text}"`
+        );
+
+        // Safety timeout in case browser speech service hangs silently
+        clearTimeout(recognitionSafetyTimer);
+        recognitionSafetyTimer = setTimeout(() => {
+          if (state.isListening) {
+            try { rec.stop(); } catch (e) {}
+          }
+        }, 7500);
+      };
+
+      rec.onresult = (event) => {
+        let interimText = "";
+        const finalAlternatives = [];
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const result = event.results[i];
+          if (result.isFinal) {
+            finalCaptured = true;
+            for (let j = 0; j < result.length; j++) {
+              finalAlternatives.push(result[j].transcript);
+            }
+          } else {
+            interimText += result[0].transcript;
+          }
+        }
+
+        if (interimText && !finalCaptured) {
+          showInterimTranscript(interimText);
+        }
+
+        if (finalCaptured && finalAlternatives.length > 0) {
+          clearTimeout(recognitionSafetyTimer);
+          state.isListening = false;
+          state.isStartingMic = false;
+          updateMicButtonUI(false);
+          hideInterimTranscript();
+          handleSpeechResult(finalAlternatives);
+        }
+      };
+
+      rec.onerror = (event) => {
+        clearTimeout(recognitionSafetyTimer);
+        state.isListening = false;
+        state.isStartingMic = false;
+        updateMicButtonUI(false);
+        hideInterimTranscript();
+        handleRecognitionError(event.error);
+      };
+
+      rec.onend = () => {
+        clearTimeout(recognitionSafetyTimer);
+        state.isListening = false;
+        state.isStartingMic = false;
+        updateMicButtonUI(false);
+        hideInterimTranscript();
+      };
+
+      return rec;
+    }
+
+    function showBrowserBanner(title, message, showDemoToggle = true) {
+      const banner = document.getElementById("browser-banner");
+      const titleEl = document.getElementById("browser-banner-title");
+      const textEl = document.getElementById("browser-banner-text");
+      const toggleBtn = document.getElementById("btn-toggle-sim");
+      if (title) titleEl.textContent = title;
+      textEl.textContent = message;
+      banner.classList.remove("hidden");
+      if (!showDemoToggle) {
+        toggleBtn.classList.add("hidden");
+      }
+    }
+
+    function toggleSimulationMode() {
+      state.simulationMode = !state.simulationMode;
+      const toggleBtn = document.getElementById("btn-toggle-sim");
+
+      if (state.simulationMode) {
+        toggleBtn.innerHTML = `<span>✅</span><span>No-Mic Mode Active</span>`;
+        toggleBtn.classList.replace("bg-amber-500", "bg-purple-600");
+        setFeedback(
+          "neutral",
+          "🗣️",
+          "No-Mic Speaking Practice Ready!",
+          "Click 🔊 Listen, say the English phrase out loud, and click 'I Said It! (No-Mic Boost)' or use '⌨️ Type / Dictate'!"
+        );
+      } else {
+        toggleBtn.innerHTML = `<span>✨</span><span>Practice Without Mic</span>`;
+        toggleBtn.classList.replace("bg-purple-600", "bg-amber-500");
+      }
+    }
+
+    function toggleTypeAnswerBox() {
+      const form = document.getElementById("type-answer-form");
+      const input = document.getElementById("typed-answer-input");
+      form.classList.toggle("hidden");
+      if (!form.classList.contains("hidden")) {
+        input.value = "";
+        input.focus();
+        setFeedback(
+          "neutral",
+          "⌨️",
+          "Type or Keyboard Dictation Mode!",
+          "Type the English word/sentence below (or press Win+H / mobile keyboard mic 🎙️) and click Check Answer!"
+        );
+      }
+    }
+
+    function submitTypedAnswer(event) {
+      event.preventDefault();
+      if (state.questionResolved) return;
+      const input = document.getElementById("typed-answer-input");
+      const val = input.value.trim();
+      if (!val) return;
+      handleSpeechResult([val]);
+      input.value = "";
+    }
+
+    function showInterimTranscript(text) {
+      const el = document.getElementById("interim-transcript");
+      el.textContent = `Hearing: "${text}"...`;
+      el.classList.remove("hidden");
+    }
+
+    function hideInterimTranscript() {
+      const el = document.getElementById("interim-transcript");
+      el.classList.add("hidden");
+    }
+
+    /**
+     * ============================================================================
+     * 5. TEXT-TO-SPEECH (Listen to Target Pronunciation)
+     * ============================================================================
+     */
+    function speakTargetWord() {
+      if (!state.ttsSupported) return;
+
+      // Stop active recognition if listening
+      if (state.isListening && recognition) {
+        try { recognition.abort(); } catch (e) {}
+      }
+
+      window.speechSynthesis.cancel();
+
+      const item = getCurrentItem();
+      const utterance = new SpeechSynthesisUtterance(item.text);
+      utterance.lang = "en-US";
+      utterance.rate = state.currentLevel === 3 ? 0.88 : 0.85; // Slightly slower & clearer for Grade 7 learners
+      utterance.pitch = 1.05;
+
+      // Prefer a clear English voice if available
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice =
+        voices.find(v => v.lang === "en-US" && (v.name.includes("Google") || v.name.includes("Natural") || v.name.includes("Samantha"))) ||
+        voices.find(v => v.lang.startsWith("en"));
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+
+      const waves = document.getElementById("tts-waves");
+      const listenLabel = document.getElementById("listen-label");
+
+      utterance.onstart = () => {
+        waves.classList.remove("hidden");
+        waves.classList.add("flex");
+        listenLabel.textContent = "Speaking...";
+      };
+
+      utterance.onend = () => {
+        waves.classList.add("hidden");
+        waves.classList.remove("flex");
+        listenLabel.textContent = "Listen";
+      };
+
+      utterance.onerror = () => {
+        waves.classList.add("hidden");
+        waves.classList.remove("flex");
+        listenLabel.textContent = "Listen";
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /**
+     * ============================================================================
+     * 6. SPEECH RECOGNITION & MATCHING LOGIC (With Hardware Release Fix)
+     * ============================================================================
+     */
+    async function startSpeechRecognition() {
+      if (state.questionResolved || state.isStartingMic) {
+        return;
+      }
+
+      if (!state.speechSupported) {
+        showBrowserBanner(
+          "Speech Recognition Not Supported",
+          "Please use Google Chrome, Edge, or Safari — or click 'Practice Without Mic' below to play!",
+          true
+        );
+        return;
+      }
+
+      // If already listening, stop cleanly so it processes what was spoken
+      if (state.isListening && recognition) {
+        try { recognition.stop(); } catch (e) {}
+        return;
+      }
+
+      state.isStartingMic = true;
+      setFeedback("neutral", "⏳", "Preparing microphone...", "Releasing speaker audio and connecting to mic...");
+
+      // 1. Release TTS and Web Audio output so Bluetooth headsets & drivers don't lock the mic
+      releaseAudioOutputForMic();
+
+      // 2. If running on file://, immediately inform user instead of failing cryptically
+      if (window.location.protocol === "file:") {
+        state.isStartingMic = false;
+        handleRecognitionError("file-protocol");
+        return;
+      }
+
+      // 3. Pre-flight permission check ONLY if not yet verified, and IMMEDIATELY stop the stream
+      //    so getUserMedia never holds the microphone busy when SpeechRecognition starts!
+      if (!state.micPermissionVerified && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          const tempStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          tempStream.getTracks().forEach(track => track.stop());
+          state.micPermissionVerified = true;
+          // Give OS audio driver 180ms to fully release the hardware stream
+          await new Promise(resolve => setTimeout(resolve, 180));
+        } catch (permErr) {
+          state.isStartingMic = false;
+          if (permErr.name === "NotAllowedError" || permErr.name === "PermissionDeniedError") {
+            handleRecognitionError("not-allowed");
+          } else if (permErr.name === "NotReadableError" || permErr.name === "TrackStartError") {
+            handleRecognitionError("audio-capture");
+          } else if (permErr.name === "NotFoundError") {
+            handleRecognitionError("no-mic-device");
+          } else {
+            handleRecognitionError("not-allowed");
+          }
+          return;
+        }
+      } else {
+        // Short breather after cancelling TTS before opening SpeechRecognition
+        await new Promise(resolve => setTimeout(resolve, 120));
+      }
+
+      // 4. Create a brand-new SpeechRecognition instance and start
+      recognition = createFreshRecognitionInstance();
+      if (!recognition) {
+        state.isStartingMic = false;
+        return;
+      }
+
+      try {
+        recognition.start();
+      } catch (err) {
+        state.isStartingMic = false;
+        setFeedback(
+          "warning",
+          "⚠️",
+          "Microphone is resetting. Please wait 1 second and click Speak Now.",
+          "Tip: Make sure no other tab or video call app is using your microphone."
+        );
+      }
+    }
+
+    /**
+     * Normalize text for basic word & sentence matching:
+     * - Lowercase
+     * - Expand common English contractions ("it's" -> "it is")
+     * - Remove punctuation
+     * - Collapse extra spaces
+     */
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/['’]s\b/g, " is")
+        .replace(/[^\w\s]|_/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    /**
+     * Compare recognized speech alternatives against target text
+     */
+    function checkPronunciationMatch(alternatives, targetText) {
+      const normalizedTarget = normalizeText(targetText);
+
+      // Common speech-to-text homophone variations for Grade 7 food words
+      const homophones = {
+        "rice": ["rise", "rye"],
+        "sweet": ["suite"],
+        "meat": ["meet"],
+        "fish": ["phish"],
+        "hot": ["hat", "hut"]
+      };
+
+      for (const alt of alternatives) {
+        const normalizedSpoken = normalizeText(alt);
+
+        // Exact normalized match
+        if (normalizedSpoken === normalizedTarget) {
+          return { matched: true, bestTranscript: alt };
+        }
+
+        // For single target words, allow if spoken phrase includes the target word or close homophone
+        const targetWords = normalizedTarget.split(" ");
+        const spokenWords = normalizedSpoken.split(" ");
+        if (targetWords.length === 1) {
+          const targetWord = targetWords[0];
+          if (spokenWords.includes(targetWord)) {
+            return { matched: true, bestTranscript: alt };
+          }
+          const validAlts = homophones[targetWord] || [];
+          if (spokenWords.some(w => validAlts.includes(w))) {
+            return { matched: true, bestTranscript: alt };
+          }
+        }
+      }
+
+      return { matched: false, bestTranscript: alternatives[0] || "" };
+    }
+
+    function handleSpeechResult(alternatives) {
+      const targetItem = getCurrentItem();
+      const result = checkPronunciationMatch(alternatives, targetItem.text);
+
+      if (result.matched) {
+        onPronunciationMatched(result.bestTranscript);
+      } else {
+        onPronunciationMismatch(result.bestTranscript);
+      }
+    }
+
+    function simulateCorrectPronunciation() {
+      if (state.questionResolved) return;
+      onPronunciationMatched(getCurrentItem().text);
+    }
+
+    function onPronunciationMatched(spokenText) {
+      state.questionResolved = true;
+      playSoundEffect("success");
+
+      // Award points based on attempts used (1st try = 100, 2nd = 75, 3rd = 50)
+      const pointsEarned = state.attemptsLeft === 3 ? 100 : state.attemptsLeft === 2 ? 75 : 50;
+      state.levelScore += pointsEarned;
+      state.totalScore += pointsEarned;
+      state.matchedInLevel += 1;
+
+      updateHUD();
+      disableSpeakControls(true);
+
+      // Animate Car Boost Forward
+      const nextStep = state.currentIndex + 1;
+      moveCarToStep(nextStep, true);
+
+      setFeedback(
+        "success",
+        "🚀",
+        `Awesome! You said "${spokenText}" (+${pointsEarned} pts)`,
+        "Turbo boost! Your car is racing closer to the finish line!"
+      );
+
+      // Automatically advance after car animation completes
+      setTimeout(() => {
+        advanceToNextQuestion();
+      }, 1550);
+    }
+
+    function onPronunciationMismatch(spokenText) {
+      playSoundEffect("error");
+      state.attemptsLeft = Math.max(0, state.attemptsLeft - 1);
+      updateAttemptsUI();
+
+      // Car sputters in place
+      triggerCarSputter();
+
+      const targetItem = getCurrentItem();
+      const heardDisplay = spokenText ? `"${spokenText}"` : "something unclear";
+
+      if (state.attemptsLeft > 0) {
+        setFeedback(
+          "error",
+          "🛑",
+          `Not quite! We heard ${heardDisplay}.`,
+          `Try again! Click 🔊 Listen to hear "${targetItem.text}" (${state.attemptsLeft} ${state.attemptsLeft === 1 ? "try" : "tries"} left).`
+        );
+      } else {
+        // Max 3 attempts reached -> Reveal target text clearly and let student continue
+        state.questionResolved = true;
+        disableSpeakControls(true);
+
+        const targetEl = document.getElementById("target-text");
+        targetEl.classList.add("text-amber-600");
+
+        setFeedback(
+          "reveal",
+          "💡",
+          `Out of tries! The correct phrase is: "${targetItem.text}"`,
+          "Click 🔊 Listen to practice it, or click Next Word to keep racing!"
+        );
+
+        document.getElementById("btn-next-question").classList.remove("hidden");
+        // Move car forward to keep race progressing when advancing
+      }
+    }
+
+    function handleRecognitionError(errorCode) {
+      let title = "Microphone error. Please try again.";
+      let sub = "Check your microphone connection and click Speak Now.";
+
+      switch (errorCode) {
+        case "file-protocol":
+          title = "Cannot use mic on a file:// page!";
+          sub = "Open this game via http://localhost (e.g. VS Code Live Server) or click 'Practice Without Mic' above.";
+          showBrowserBanner(
+            "Local file:// Restriction Detected",
+            "Browsers block microphone access when opening HTML files directly from a folder. Run via localhost or click 'Practice Without Mic' to play!",
+            true
+          );
+          break;
+        case "not-allowed":
+        case "service-not-allowed":
+          state.micPermissionVerified = false;
+          title = state.isRestrictedEnv
+            ? "Microphone blocked by preview window sandbox!"
+            : "Microphone permission was blocked by browser settings!";
+          sub = state.isRestrictedEnv
+            ? "Open the game in a standalone Chrome/Edge tab, or click 'Practice Without Mic' at the top!"
+            : "Click the lock/tune icon in your browser address bar → set Microphone to Allow → reload, or use 'Practice Without Mic'.";
+          showBrowserBanner(
+            "Microphone Permission Blocked",
+            "If you already allowed mic in browser settings, your preview iframe or OS privacy setting may be blocking it. Click 'Test Mic Access' or 'Practice Without Mic'!",
+            true
+          );
+          break;
+        case "no-speech":
+          title = "No speech detected!";
+          sub = "We didn't hear anything. Move closer to your mic and speak loudly after clicking Speak Now.";
+          break;
+        case "audio-capture":
+          state.micPermissionVerified = false;
+          title = "Microphone is busy or locked by another app!";
+          sub = "Close Zoom, Meet, Discord, or other tabs using your mic, then click 'Test Mic Access' or 'Practice Without Mic'.";
+          showBrowserBanner(
+            "Microphone Hardware Busy (audio-capture)",
+            "Another app, browser tab, or Bluetooth headset profile is currently locking your microphone. Close other audio apps or use 'Practice Without Mic'.",
+            true
+          );
+          break;
+        case "no-mic-device":
+          title = "No microphone hardware detected!";
+          sub = "Please plug in a microphone/headset or click 'Practice Without Mic' above to play.";
+          showBrowserBanner("No Microphone Found", "Connect a microphone or click 'Practice Without Mic' to continue playing!", true);
+          break;
+        case "network":
+          title = "Network error during speech recognition.";
+          sub = "Web Speech Recognition requires an active internet connection. Check your Wi-Fi or use 'Practice Without Mic'.";
+          break;
+        case "aborted":
+          return; // Intentionally stopped
+      }
+
+      setFeedback("warning", "⚠️", title, sub);
+    }
+
+    /**
+     * ============================================================================
+     * 7. TRACK, CAR ANIMATION & GAME FLOW
+     * ============================================================================
+     */
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function selectLevel(levelId) {
+      if (state.isListening && recognition) {
+        try { recognition.abort(); } catch (e) {}
+      }
+      state.currentLevel = levelId;
+      startLevel(levelId);
+    }
+
+    function startLevel(levelId) {
+      const levelData = GAME_LEVELS[levelId];
+      state.currentLevel = levelId;
+      state.questions = shuffleArray(levelData.items);
+      state.currentIndex = 0;
+      state.attemptsLeft = MAX_ATTEMPTS;
+      state.levelScore = 0;
+      state.matchedInLevel = 0;
+      state.questionResolved = false;
+
+      // Update active tab styling
+      document.querySelectorAll(".lvl-tab").forEach((tab, idx) => {
+        const tabLevel = idx + 1;
+        if (tabLevel === levelId) {
+          tab.className = "lvl-tab px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-amber-500 text-white shadow-sm";
+        } else {
+          tab.className = "lvl-tab px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-amber-900 hover:bg-amber-100";
+        }
+      });
+
+      document.getElementById("scenery-level-badge").textContent = levelData.badge;
+      document.getElementById("card-level-pill").textContent = `Level ${levelId}: ${levelData.name}`;
+      document.getElementById("victory-modal").classList.add("hidden");
+
+      buildTrackWaypoints(state.questions.length);
+      moveCarToStep(0, false);
+      renderCurrentQuestion();
+      updateHUD();
+    }
+
+    function buildTrackWaypoints(totalSteps) {
+      const container = document.getElementById("track-waypoints");
+      container.innerHTML = "";
+
+      for (let i = 0; i <= totalSteps; i++) {
+        const dot = document.createElement("div");
+        const isFinish = i === totalSteps;
+        dot.className = isFinish
+          ? "w-4 h-4 rounded-full bg-amber-400 border-2 border-white shadow"
+          : "w-3 h-3 rounded-full bg-slate-500/70 border border-slate-300/60";
+        container.appendChild(dot);
+      }
+    }
+
+    function moveCarToStep(stepIndex, isBoost = false) {
+      const total = state.questions.length;
+      const clampedStep = Math.min(Math.max(stepIndex, 0), total);
+      // Map 0..total across 2%..86% of track width so car stops right at the checkered finish line
+      const minPct = 2;
+      const maxPct = 86;
+      const percentage = minPct + (clampedStep / total) * (maxPct - minPct);
+
+      const carWrapper = document.getElementById("race-car-wrapper");
+      const carBody = document.getElementById("race-car-body");
+      const turboFlame = document.getElementById("turbo-flame");
+      const wheels = document.querySelectorAll(".wheel-spin");
+
+      carWrapper.style.left = `${percentage}%`;
+
+      if (isBoost) {
+        carBody.classList.remove("car-boost");
+        void carBody.offsetWidth; // trigger reflow
+        carBody.classList.add("car-boost");
+        turboFlame.classList.remove("hidden");
+        wheels.forEach(w => w.classList.add("wheel-fast"));
+
+        setTimeout(() => {
+          turboFlame.classList.add("hidden");
+          wheels.forEach(w => w.classList.remove("wheel-fast"));
+        }, 850);
+      }
+    }
+
+    function triggerCarSputter() {
+      const carBody = document.getElementById("race-car-body");
+      carBody.classList.remove("car-sputter");
+      void carBody.offsetWidth;
+      carBody.classList.add("car-sputter");
+    }
+
+    function getCurrentItem() {
+      return state.questions[state.currentIndex];
+    }
+
+    function renderCurrentQuestion() {
+      const item = getCurrentItem();
+      state.attemptsLeft = MAX_ATTEMPTS;
+      state.questionResolved = false;
+
+      const targetEl = document.getElementById("target-text");
+      targetEl.textContent = item.text;
+      targetEl.classList.remove("text-amber-600");
+
+      // Adjust font size slightly for longer Level 3 sentences
+      if (item.text.length > 22) {
+        targetEl.className = "font-display font-bold text-2xl sm:text-4xl md:text-5xl text-slate-900 tracking-tight break-words leading-tight";
+      } else {
+        targetEl.className = "font-display font-bold text-3xl sm:text-5xl md:text-6xl text-slate-900 tracking-tight break-words leading-tight";
+      }
+
+      document.getElementById("food-emoji").textContent = item.emoji;
+      document.getElementById("food-hint").textContent = item.hint;
+      document.getElementById("target-phonetic").textContent = item.phonetic;
+
+      document.getElementById("btn-next-question").classList.add("hidden");
+      disableSpeakControls(false);
+      updateAttemptsUI();
+      updateHUD();
+
+      setFeedback(
+        "neutral",
+        "🎙️",
+        `Ready! Pronounce "${item.text}"`,
+        "Click 🔊 Listen to hear the pronunciation first, then click 🎤 Speak Now."
+      );
+    }
+
+    function repeatCurrentQuestion() {
+      if (state.isListening && recognition) {
+        try { recognition.abort(); } catch (e) {}
+      }
+      // Move car back to current index position if it had already advanced
+      moveCarToStep(state.currentIndex, false);
+      renderCurrentQuestion();
+      speakTargetWord();
+    }
+
+    function advanceToNextQuestion() {
+      // Ensure car moves forward even if student ran out of attempts and clicked Next Word
+      moveCarToStep(state.currentIndex + 1, false);
+
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        // Reached Finish Line!
+        setTimeout(() => {
+          showVictoryModal();
+        }, 550);
+      }
+    }
+
+    function restartCurrentGame() {
+      if (state.isListening && recognition) {
+        try { recognition.abort(); } catch (e) {}
+      }
+      state.totalScore = 0;
+      startLevel(1);
+    }
+
+    function confirmOrRestart() {
+      restartCurrentGame();
+    }
+
+    function replayCurrentLevel() {
+      // Subtract current level score before replaying so score stays fair
+      state.totalScore = Math.max(0, state.totalScore - state.levelScore);
+      startLevel(state.currentLevel);
+    }
+
+    function goToNextLevel() {
+      if (state.currentLevel < 3) {
+        startLevel(state.currentLevel + 1);
+      } else {
+        // Completed all 3 levels -> Restart from Level 1 with fresh shuffle
+        state.totalScore = 0;
+        startLevel(1);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 8. UI HELPERS & VICTORY CELEBRATION
+     * ============================================================================
+     */
+    function updateHUD() {
+      document.getElementById("hud-score").textContent = state.totalScore;
+      const total = state.questions.length;
+      const currentDisplay = Math.min(state.currentIndex + 1, total);
+      document.getElementById("hud-progress").textContent = `${currentDisplay} / ${total}`;
+    }
+
+    function updateAttemptsUI() {
+      const container = document.getElementById("attempts-dots");
+      let html = "";
+      for (let i = 0; i < MAX_ATTEMPTS; i++) {
+        if (i < state.attemptsLeft) {
+          html += `<span>❤️</span>`;
+        } else {
+          html += `<span class="opacity-30 grayscale">🖤</span>`;
+        }
+      }
+      container.innerHTML = html;
+    }
+
+    function updateMicButtonUI(listening) {
+      const btn = document.getElementById("btn-speak");
+      const label = document.getElementById("speak-label");
+      const ring = document.getElementById("mic-pulse-ring");
+
+      if (listening) {
+        btn.classList.remove("bg-emerald-500", "hover:bg-emerald-600", "shadow-[0_5px_0_#047857]");
+        btn.classList.add("bg-rose-500", "hover:bg-rose-600", "shadow-[0_5px_0_#be123c]");
+        label.textContent = "Listening...";
+        ring.classList.remove("hidden");
+      } else {
+        btn.classList.add("bg-emerald-500", "hover:bg-emerald-600", "shadow-[0_5px_0_#047857]");
+        btn.classList.remove("bg-rose-500", "hover:bg-rose-600", "shadow-[0_5px_0_#be123c]");
+        label.textContent = "Speak Now";
+        ring.classList.add("hidden");
+      }
+    }
+
+    function disableSpeakControls(disabled) {
+      document.getElementById("btn-speak").disabled = disabled;
+      document.getElementById("btn-demo-pass").disabled = disabled;
+      const typedInput = document.getElementById("typed-answer-input");
+      if (typedInput) typedInput.disabled = disabled;
+    }
+
+    function setFeedback(type, icon, title, sub) {
+      const box = document.getElementById("feedback-box");
+      const iconEl = document.getElementById("feedback-icon");
+      const titleEl = document.getElementById("feedback-title");
+      const subEl = document.getElementById("feedback-sub");
+
+      iconEl.textContent = icon;
+      titleEl.textContent = title;
+      subEl.textContent = sub;
+
+      box.className = "min-h-[76px] mb-4 rounded-2xl border-2 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 transition-all ";
+
+      if (type === "success") {
+        box.className += "bg-emerald-50 border-emerald-300 text-emerald-950";
+        titleEl.className = "font-extrabold text-sm sm:text-base text-emerald-900";
+        subEl.className = "text-xs sm:text-sm font-bold text-emerald-700";
+      } else if (type === "error") {
+        box.className += "bg-rose-50 border-rose-300 text-rose-950";
+        titleEl.className = "font-extrabold text-sm sm:text-base text-rose-900";
+        subEl.className = "text-xs sm:text-sm font-bold text-rose-700";
+      } else if (type === "reveal" || type === "warning") {
+        box.className += "bg-amber-50 border-amber-300 text-amber-950";
+        titleEl.className = "font-extrabold text-sm sm:text-base text-amber-900";
+        subEl.className = "text-xs sm:text-sm font-bold text-amber-800";
+      } else {
+        box.className += "bg-slate-50 border-slate-200 text-slate-800";
+        titleEl.className = "font-extrabold text-sm sm:text-base text-slate-800";
+        subEl.className = "text-xs sm:text-sm font-semibold text-slate-500";
+      }
+    }
+
+    function showVictoryModal() {
+      playSoundEffect("victory");
+
+      const modal = document.getElementById("victory-modal");
+      const levelData = GAME_LEVELS[state.currentLevel];
+      const isFinalLevel = state.currentLevel === 3;
+
+      document.getElementById("modal-badge").textContent = isFinalLevel
+        ? "Grand Champion! All Levels Complete!"
+        : "Finish Line Reached!";
+      document.getElementById("modal-title").textContent = isFinalLevel
+        ? "Indonesian Food Champion! 🏆"
+        : `${levelData.name} Complete!`;
+      document.getElementById("modal-message").textContent = isFinalLevel
+        ? "Luar biasa! You practiced adjectives, ingredients, and full English sentences about Indonesian food!"
+        : `Great job racing through Level ${state.currentLevel}! Ready for the next culinary challenge?`;
+
+      document.getElementById("modal-level-score").textContent = state.levelScore;
+      document.getElementById("modal-matched-count").textContent = `${state.matchedInLevel} / ${state.questions.length}`;
+      document.getElementById("modal-total-score").textContent = state.totalScore;
+
+      const nextBtn = document.getElementById("btn-modal-next");
+      nextBtn.textContent = isFinalLevel ? "Play Again from Level 1 🏁" : `Start Level ${state.currentLevel + 1} ➡️`;
+
+      modal.classList.remove("hidden");
+      spawnConfetti();
+    }
+
+    function spawnConfetti() {
+      const container = document.getElementById("confetti-container");
+      container.innerHTML = "";
+      const colors = ["#ef4444", "#facc15", "#22c55e", "#38bdf8", "#a855f7", "#f97316"];
+
+      for (let i = 0; i < 45; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.top = `${-10 - Math.random() * 40}px`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = `${Math.random() * 0.8}s`;
+        piece.style.width = `${8 + Math.random() * 6}px`;
+        piece.style.height = `${8 + Math.random() * 6}px`;
+        container.appendChild(piece);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 9. INITIALIZE GAME ON LOAD
+     * ============================================================================
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      setupSpeechAPIs();
+      startLevel(1);
+    });
+  </script>
+</body>
+</html>
